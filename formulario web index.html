@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitud de Cita Médica</title>
+    <link rel="stylesheet" href="formulario web.css">
+</head>
+<body>
+
+    <h1>Solicitud de Cita Médica</h1>
+    <p>Rellene el siguiente formulario para solicitar una cita</p>
+
+    <form id="formCita" novalidate>
+
+        <!-- Nombre -->
+        <div class="campo">
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" name="nombre" required minlength="3">
+            <small class="error"></small>
+        </div>
+
+        <!-- email -->
+        <div class="campo">
+            <label for="email">Correo electrónico:</label>
+            <input type="email" id="email" name="email" required>
+            <small class="error"></small>
+        </div>
+
+        <!-- edad -->
+        <div class="campo">
+            <label for="edad">Edad:</label>
+            <input type="number" id="edad" name="edad" required min="0" max="120">
+            <small class="error"></small>
+        </div>
+
+        <!-- fecha -->
+        <div class="campo">
+            <label for="fecha">Fecha deseada:</label>
+            <input type="date" id="fecha" name="fecha" required>
+            <small class="error"></small>
+        </div>
+
+        <!-- especialidad -->
+        <div class="campo">
+            <label for="especialidad">Especialidad médica:</label>
+            <select id="especialidad" name="especialidad" required>
+                <option value="">Seleccione una opción</option>
+                <option value="medicina_general">Medicina General</option>
+                <option value="pediatria">Pediatría</option>
+                <option value="traumatologia">Traumatología</option>
+                <option value="dermatologia">Dermatología</option>
+            </select>
+            <small class="error"></small>
+        </div>
+
+        <!-- síntomas -->
+        <div class="campo">
+            <label for="sintomas">Descripción de síntomas:</label>
+            <textarea id="sintomas" name="sintomas" rows="4" required minlength="10"></textarea>
+            <small class="error"></small>
+        </div>
+
+        <!-- aceptación -->
+        <div class="campo checkbox">
+            <input type="checkbox" id="privacidad" required>
+            <label for="privacidad">Acepto la política de privacidad</label>
+            <small class="error"></small>
+        </div>
+
+        <button type="submit">Enviar solicitud</button>
+
+        <p id="mensajeExito"></p>
+
+    </form>
+
+    <script src="formulario web.js"></script>
+</body>
+</html>
